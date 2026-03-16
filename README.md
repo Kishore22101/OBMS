@@ -1,6 +1,18 @@
 # Online Bookstore Management System (OBMS)
 
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-brightgreen)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.1-005F0F)
+![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1)
+![Build](https://img.shields.io/badge/Build-Maven-C71A36)
+
 An online bookstore management system built with Spring Boot, MySQL, and Thymeleaf to manage books, customers, carts, orders, and payments through a Rayel-themed user interface.
+
+## Repository Description
+
+Use this line as the GitHub repository description:
+
+"Spring Boot Online Bookstore Management System with authentication, cart, orders, payments, MySQL, and Rayel-themed Thymeleaf UI."
 
 ## Features
 
@@ -47,15 +59,46 @@ On first run, the app seeds:
 
 ## Run
 
-1. Ensure Java 17 and Maven are installed.
+1. Ensure Java 17 is installed.
 2. Start MySQL server.
 3. From the project root, run:
 
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run
+```
+
+On Windows PowerShell:
+
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
 
 4. Open `http://localhost:8080`
+
+## Dev Profile (No MySQL)
+
+For local testing without MySQL, use the in-memory H2 dev profile:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+On Windows PowerShell:
+
+```powershell
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
+```
+
+## Screenshots
+
+Add screenshots under `docs/screenshots/` and update the links below.
+
+| Page | Preview |
+|------|---------|
+| Login | ![Login](docs/screenshots/login.png) |
+| Catalog | ![Catalog](docs/screenshots/catalog.png) |
+| Cart | ![Cart](docs/screenshots/cart.png) |
+| Orders | ![Orders](docs/screenshots/orders.png) |
 
 ## Payment Integration Notes
 
