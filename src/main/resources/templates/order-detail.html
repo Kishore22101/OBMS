@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Detail - Rayel Books</title>
+    <link rel="stylesheet" th:href="@{/css/rayel.css}" />
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+
+<main class="page-wrap">
+    <h2 th:text="|Order #${order.id}|"></h2>
+    <p>
+        Status: <span class="badge" th:text="${order.status}"></span>
+    </p>
+    <p th:text="|Placed: ${#temporals.format(order.createdAt, 'dd MMM yyyy, hh:mm a')}|"></p>
+
+    <table class="cart-table">
+        <thead>
+        <tr>
+            <th>Book</th>
+            <th>Unit Price</th>
+            <th>Qty</th>
+            <th>Line Total</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${order.items}">
+            <td th:text="${item.bookTitle}"></td>
+            <td th:text="|Rs. ${item.unitPrice}|"></td>
+            <td th:text="${item.quantity}"></td>
+            <td th:text="|Rs. ${item.lineTotal}|"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h3 th:text="|Order Total: Rs. ${order.totalAmount}|"></h3>
+    <a th:href="@{/orders}" class="button-link">Back to Orders</a>
+</main>
+</body>
+</html>

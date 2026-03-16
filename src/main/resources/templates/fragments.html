@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="nav">
+    <header class="rayel-topbar">
+        <div class="brand">Rayel Books</div>
+        <nav>
+            <a th:href="@{/books}">Catalog</a>
+            <a th:href="@{/cart}">Cart</a>
+            <a th:href="@{/orders}">Orders</a>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit">Logout</button>
+            </form>
+        </nav>
+    </header>
+</div>
+</body>
+</html>

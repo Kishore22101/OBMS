@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart - Rayel Books</title>
+    <link rel="stylesheet" th:href="@{/css/rayel.css}" />
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+
+<main class="page-wrap cart-layout">
+    <section>
+        <h2>Your Cart</h2>
+        <div class="alert success" th:if="${success}" th:text="${success}"></div>
+        <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+        <table class="cart-table" th:if="${!#lists.isEmpty(items)}">
+            <thead>
+            <tr>
+                <th>Book</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${items}">
+                <td th:text="${item.book.title}"></td>
+                <td th:text="|Rs. ${item.book.price}|"></td>
+                <td>
+                    <form th:action="@{/cart/{id}/qty(id=${item.id})}" method="post" class="inline-form">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <input type="number" name="quantity" min="1" th:value="${item.quantity}" />
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td th:text="|Rs. ${item.subtotal}|"></td>
+                <td>
+                    <form th:action="@{/cart/{id}/remove(id=${item.id})}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit" class="danger">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="empty-box" th:if="${#lists.isEmpty(items)}">
+            <p>Your cart is empty. Browse the catalog to add books.</p>
+        </div>
+    </section>
+
+    <aside class="checkout-box">
+        <h3>Checkout</h3>
+        <p class="grand-total" th:text="|Grand Total: Rs. ${total}|"></p>
+
+        <form th:action="@{/cart/checkout}" th:object="${checkoutForm}" method="post" class="form-stack">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+            <label>Payment Method</label>
+            <select th:field="*{paymentMethod}">
+                <option th:each="method : ${methods}" th:value="${method}" th:text="${method}"></option>
+            </select>
+
+            <label>Payment Token / Reference</label>
+            <input type="text" th:field="*{paymentToken}" placeholder="e.g., card token, UPI ref" required />
+
+            <button type="submit">Pay and Place Order</button>
+        </form>
+    </aside>
+</main>
+</body>
+</html>

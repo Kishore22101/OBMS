@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders - Rayel Books</title>
+    <link rel="stylesheet" th:href="@{/css/rayel.css}" />
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+
+<main class="page-wrap">
+    <h2>Your Orders</h2>
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+    <table class="cart-table" th:if="${!#lists.isEmpty(orders)}">
+        <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Placed On</th>
+            <th>Details</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.id}"></td>
+            <td><span class="badge" th:text="${order.status}"></span></td>
+            <td th:text="|Rs. ${order.totalAmount}|"></td>
+            <td th:text="${#temporals.format(order.createdAt, 'dd MMM yyyy, hh:mm a')}"></td>
+            <td><a th:href="@{/orders/{id}(id=${order.id})}">View</a></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="empty-box" th:if="${#lists.isEmpty(orders)}">
+        <p>No orders yet. Start with a book from the catalog.</p>
+    </div>
+</main>
+</body>
+</html>
